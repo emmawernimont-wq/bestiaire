@@ -1,1 +1,80 @@
 @import "tailwindcss";
+
+/* Le template utilisait le CDN Tailwind 3 avec tailwind.config.
+   En Tailwind 4, la configuration se fait ici avec @theme :
+   --font-title crée la classe font-title, --color-ocre crée text-ocre, bg-ocre, border-ocre… */
+@theme {
+  --font-title: "Creepster", cursive;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-type: "Special Elite", monospace;
+
+  --color-abysse: #050b0a;
+  --color-lac: #0d1f1c;
+  --color-marais: #1f4a42;
+  --color-algue: #6f9a5f;
+  --color-papier: #e8dcb8;
+  --color-encre: #2a1c10;
+  --color-sang: #a31d1d;
+  --color-ocre: #d9a441;
+}
+
+/* Styles de base de la page (repris du <style> du template) */
+@layer base {
+  body {
+    background: radial-gradient(ellipse at 50% -10%, #1f4a42 0%, #0d1f1c 45%, #050b0a 100%);
+    background-attachment: fixed;
+  }
+
+  /* Grain de pellicule */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  }
+
+  /* Vignettage de l'écran de cinéma */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 51;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes flicker {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.3; }
+    }
+    body::before {
+      animation: flicker 5s ease-in-out infinite;
+    }
+  }
+}
+
+/* Classes perso du template, réutilisées dans plusieurs composants */
+@layer components {
+  /* Papier jauni des cartes et du formulaire */
+  .paper {
+    background-color: #e8dcb8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  }
+
+  /* Bords de pellicule du résumé des favoris */
+  .film {
+    background-color: #14120f;
+    background-image: radial-gradient(circle, rgba(232, 220, 184, 0.75) 4px, transparent 5px);
+    background-size: 20px 24px;
+    background-position: center;
+  }
+
+  .poster-title {
+    text-shadow: 3px 3px 0 #a31d1d;
+  }
+}
